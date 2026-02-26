@@ -1,0 +1,79 @@
+plugins {
+    id 'java-library'
+    id 'com.vanniktech.maven.publish' version '0.30.0'
+}
+
+import com.vanniktech.maven.publish.JavaLibrary
+import com.vanniktech.maven.publish.JavadocJar
+
+group = 'dev.sudhanshu.jresult'
+version = '2.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+base {
+    archivesName = "jresult"
+}
+
+dependencies {
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-Xlint:all', '-Werror']
+}
+
+tasks.named("test") {
+    enabled = false
+}
+
+jar {
+    manifest {
+        attributes(
+            'Automatic-Module-Name': 'dev.sudhanshu.jresult'
+        )
+    }
+}
+
+mavenPublishing {
+    configure(new JavaLibrary(new JavadocJar.Javadoc(), true))
+
+    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
+    signAllPublications()
+
+    coordinates('dev.sudhanshu.jresult', 'jresult', '2.0.0')
+
+    pom {
+        name = "jresult"
+        description = "A lightweight result-handling library for Java"
+        url = "https://github.com/ks961/jresult"
+
+        licenses {
+            license {
+                name = "The Apache License, Version 2.0"
+                url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+        }
+
+        developers {
+            developer {
+                id = "ks961"
+                name = "Sudhanshu Kumar"
+                email = "ksudhanshu9534@gmail.com"
+            }
+        }
+
+        scm {
+            connection = "scm:git:git://github.com/ks961/jresult"
+            developerConnection = "scm:git:ssh://github.com/ks961/jresult"
+            url = "https://github.com/ks961/jresult"
+        }
+    }
+}

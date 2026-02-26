@@ -1,0 +1,18 @@
+jresult
+========
+Copyright 2026 Sudhanshu Kumar
+
+This product includes software licensed under the Apache License, Version 2.0.
+
+Attribution
+-----------
+If you distribute or use this software, you must retain this NOTICE file and provide proper credit to the original author:
+
+- Author: Sudhanshu Kunar
+- Project: jresult
+- Website / Repository: https://github.com/ks961/jresult
+- License: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+
+Disclaimer
+----------
+This software is provided "as is", without warranties or conditions of any kind.
